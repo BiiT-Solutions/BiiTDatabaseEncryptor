@@ -14,7 +14,7 @@ import java.util.Base64;
 
 import static com.biit.database.encryption.KeyProperty.databaseEncryptionKey;
 
-abstract class AbstractCryptoConverter<T> implements AttributeConverter<T, String> {
+public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T, String> {
 
     private CipherInitializer cipherInitializer;
 
