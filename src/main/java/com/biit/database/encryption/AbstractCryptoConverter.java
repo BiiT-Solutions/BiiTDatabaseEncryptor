@@ -1,5 +1,7 @@
 package com.biit.database.encryption;
 
+import com.biit.database.encryption.logger.EncryptorLogger;
+
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
@@ -67,12 +69,16 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
     private String encrypt(Cipher cipher, T attribute) throws IllegalBlockSizeException, BadPaddingException {
         final byte[] bytesToEncrypt = entityAttributeToString(attribute).getBytes(StandardCharsets.UTF_8);
         final byte[] encryptedBytes = callCipherDoFinal(cipher, bytesToEncrypt);
-        return Base64.getEncoder().encodeToString(encryptedBytes);
+        final String encodedValue = Base64.getEncoder().encodeToString(encryptedBytes);
+        EncryptorLogger.debug(this.getClass().getName(), "Encrypted value for '{}' is '{}'.", attribute, encodedValue);
+        return encodedValue;
     }
 
     private T decrypt(Cipher cipher, String dbData) throws IllegalBlockSizeException, BadPaddingException {
         final byte[] encryptedBytes = Base64.getDecoder().decode(dbData.getBytes(StandardCharsets.UTF_8));
         final byte[] decryptedBytes = callCipherDoFinal(cipher, encryptedBytes);
-        return stringToEntityAttribute(new String(decryptedBytes, Charset.defaultCharset()));
+        final T entity = stringToEntityAttribute(new String(decryptedBytes, Charset.defaultCharset()));
+        EncryptorLogger.debug(this.getClass().getName(), "Decrypted value for '{}' is '{}'.", dbData, entity);
+        return entity;
     }
 }
