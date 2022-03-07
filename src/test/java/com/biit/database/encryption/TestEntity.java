@@ -16,38 +16,38 @@ public class TestEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-//    @Convert(converter = StringCryptoConverter.class)
+    //    @Convert(converter = StringCryptoConverter.class)
     private String stringColumn;
 
-//    @Convert(converter = IntegerCryptoConverter.class)
+    //    @Convert(converter = IntegerCryptoConverter.class)
     private Integer intColumn;
 
-//    @Convert(converter = LongCryptoConverter.class)
+    //    @Convert(converter = LongCryptoConverter.class)
     private Long longColumn;
 
-//    @Convert(converter = DoubleCryptoConverter.class)
+    //    @Convert(converter = DoubleCryptoConverter.class)
     private Double doubleColumn;
 
-//    @Convert(converter = ByteArrayCryptoConverter.class)
+    //    @Convert(converter = ByteArrayCryptoConverter.class)
     private byte[] bytesColumn;
 
-//    @Convert(converter = LocalDateCryptoConverter.class)
+    //    @Convert(converter = LocalDateCryptoConverter.class)
     private LocalDate localDateColumn;
 
-//    @Convert(converter = LocalDateTimeAttributeConverter.class)
+    //    @Convert(converter = LocalDateTimeAttributeConverter.class)
     private LocalDateTime localDateTimeColumn;
 
-//    @Convert(converter = TimestampCryptoConverter.class)
+    //    @Convert(converter = TimestampCryptoConverter.class)
     private Timestamp timestampColumn;
 
     public TestEntity() {
 
     }
 
-    public static TestEntity newEntity(){
+    public static TestEntity newEntity() {
         TestEntity randomEntity = new TestEntity();
         randomEntity.setData();
-        return  randomEntity;
+        return randomEntity;
     }
 
     public void setData() {
@@ -159,17 +159,15 @@ public class TestEntity {
             return false;
         }
         TestEntity that = (TestEntity) o;
-        return stringColumn.equals(that.stringColumn) &&
-                intColumn.equals(that.intColumn) && longColumn.equals(that.longColumn) &&
-                doubleColumn.equals(that.doubleColumn) && Arrays.equals(bytesColumn, that.bytesColumn) &&
-                localDateColumn.equals(that.localDateColumn) && localDateTimeColumn.equals(that.localDateTimeColumn) &&
-                timestampColumn.equals(that.timestampColumn);
+        return Objects.equals(stringColumn, that.stringColumn) && Objects.equals(intColumn, that.intColumn) &&
+                Objects.equals(longColumn, that.longColumn) && Objects.equals(doubleColumn, that.doubleColumn) &&
+                Arrays.equals(bytesColumn, that.bytesColumn) && Objects.equals(localDateColumn, that.localDateColumn) &&
+                Objects.equals(localDateTimeColumn, that.localDateTimeColumn) && Objects.equals(timestampColumn, that.timestampColumn);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn,
-                localDateTimeColumn, timestampColumn);
+        int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn, localDateTimeColumn, timestampColumn);
         result = 31 * result + Arrays.hashCode(bytesColumn);
         return result;
     }
