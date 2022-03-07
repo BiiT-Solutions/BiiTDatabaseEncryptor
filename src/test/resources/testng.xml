@@ -3,11 +3,11 @@
     <test name="Encryption" enabled="true" preserve-order="true">
         <groups>
             <run>
-<!--                <include name=""/>-->
+                <include name="encryptedData"/>
             </run>
         </groups>
         <classes>
-<!--            <class name="com.biit.database.encryption.tests."/>-->
+            <class name="com.biit.database.encryption.tests.CheckEncryptedDataStorage"/>
         </classes>
     </test>
 </suite>
