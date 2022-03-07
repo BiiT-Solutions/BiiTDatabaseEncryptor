@@ -27,9 +27,7 @@ public class CheckEncryptedDataStorage extends AbstractTransactionalTestNGSpring
     public Set<TestEntity> createEntities() {
         Set<TestEntity> entities = new HashSet<>();
         for (int i = 0; i < NUMBER_OF_ENTITIES; i++) {
-            TestEntity randomEntity = new TestEntity();
-            randomEntity.setData();
-            entities.add(randomEntity);
+            entities.add(TestEntity.newEntity());
         }
         return entities;
     }
@@ -38,6 +36,7 @@ public class CheckEncryptedDataStorage extends AbstractTransactionalTestNGSpring
     public void storeAndCheck() {
         Set<TestEntity> originalEntities = createEntities();
         entities = new HashSet<>(testEntityRepository.saveAll(createEntities()));
+        Assert.assertEquals(originalEntities, new HashSet<>(entities));
         Assert.assertEquals(originalEntities, new HashSet<>(testEntityRepository.findAll()));
 
     }

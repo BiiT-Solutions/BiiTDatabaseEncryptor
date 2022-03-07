@@ -16,32 +16,38 @@ public class TestEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Convert(converter = StringCryptoConverter.class)
+//    @Convert(converter = StringCryptoConverter.class)
     private String stringColumn;
 
-    @Convert(converter = IntegerCryptoConverter.class)
+//    @Convert(converter = IntegerCryptoConverter.class)
     private Integer intColumn;
 
-    @Convert(converter = LongCryptoConverter.class)
+//    @Convert(converter = LongCryptoConverter.class)
     private Long longColumn;
 
-    @Convert(converter = DoubleCryptoConverter.class)
+//    @Convert(converter = DoubleCryptoConverter.class)
     private Double doubleColumn;
 
-    @Convert(converter = ByteArrayCryptoConverter.class)
+//    @Convert(converter = ByteArrayCryptoConverter.class)
     private byte[] bytesColumn;
 
-    @Convert(converter = LocalDateCryptoConverter.class)
+//    @Convert(converter = LocalDateCryptoConverter.class)
     private LocalDate localDateColumn;
 
-    @Convert(converter = LocalDateTimeAttributeConverter.class)
+//    @Convert(converter = LocalDateTimeAttributeConverter.class)
     private LocalDateTime localDateTimeColumn;
 
-    @Convert(converter = TimestampCryptoConverter.class)
+//    @Convert(converter = TimestampCryptoConverter.class)
     private Timestamp timestampColumn;
 
     public TestEntity() {
 
+    }
+
+    public static TestEntity newEntity(){
+        TestEntity randomEntity = new TestEntity();
+        randomEntity.setData();
+        return  randomEntity;
     }
 
     public void setData() {
