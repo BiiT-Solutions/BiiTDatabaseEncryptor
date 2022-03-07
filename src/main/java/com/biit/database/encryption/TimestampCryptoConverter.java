@@ -9,31 +9,23 @@ import java.sql.Timestamp;
 @Converter(autoApply = true)
 public class TimestampCryptoConverter extends AbstractCryptoConverter<Timestamp> implements AttributeConverter<Timestamp, String> {
 
-	public TimestampCryptoConverter() {
-		this(new CipherInitializer());
-	}
+    @Override
+    protected boolean isNotNullOrEmpty(Timestamp attribute) {
+        return attribute != null;
+    }
 
-	public TimestampCryptoConverter(CipherInitializer cipherInitializer) {
-		super(cipherInitializer);
-	}
+    @Override
+    protected Timestamp stringToEntityAttribute(String dbData) {
+        try {
+            return (dbData == null || dbData.isEmpty()) ? null : new Timestamp(Long.parseLong(dbData));
+        } catch (NumberFormatException nfe) {
+            EncryptorLogger.errorMessage(this.getClass().getName(), "Invalid long value in database.");
+            return null;
+        }
+    }
 
-	@Override
-	protected boolean isNotNullOrEmpty(Timestamp attribute) {
-		return attribute != null;
-	}
-
-	@Override
-	protected Timestamp stringToEntityAttribute(String dbData) {
-		try {
-			return (dbData == null || dbData.isEmpty()) ? null : new Timestamp(Long.parseLong(dbData));
-		} catch (NumberFormatException nfe) {
-			EncryptorLogger.errorMessage(this.getClass().getName(), "Invalid long value in database.");
-			return null;
-		}
-	}
-
-	@Override
-	protected String entityAttributeToString(Timestamp attribute) {
-		return attribute == null ? null : attribute.getTime() + "";
-	}
+    @Override
+    protected String entityAttributeToString(Timestamp attribute) {
+        return attribute == null ? null : attribute.getTime() + "";
+    }
 }

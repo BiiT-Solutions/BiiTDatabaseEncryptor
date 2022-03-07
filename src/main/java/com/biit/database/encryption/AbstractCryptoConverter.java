@@ -1,5 +1,6 @@
 package com.biit.database.encryption;
 
+import com.biit.cipher.CipherInitializer;
 import com.biit.database.encryption.logger.EncryptorLogger;
 
 import javax.crypto.BadPaddingException;
@@ -12,63 +13,33 @@ import java.nio.charset.StandardCharsets;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
+import java.security.spec.InvalidKeySpecException;
 import java.util.Base64;
 
-import static com.biit.database.encryption.KeyProperty.databaseEncryptionKey;
+import static com.biit.cipher.EncryptionConfiguration.encryptionKey;
 
 public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T, String> {
 
-    private CipherInitializer cipherInitializer;
-
-    private static Cipher cipherEncryptor;
-    private static Cipher cipherDecryptor;
-
-    public AbstractCryptoConverter() {
-        this(new CipherInitializer());
-    }
-
-    public AbstractCryptoConverter(CipherInitializer cipherInitializer) {
-        this.cipherInitializer = cipherInitializer;
-    }
-
     @Override
     public String convertToDatabaseColumn(T attribute) {
-        if (databaseEncryptionKey != null && !databaseEncryptionKey.isEmpty() && isNotNullOrEmpty(attribute)) {
+        if (encryptionKey != null && !encryptionKey.isEmpty() && isNotNullOrEmpty(attribute)) {
             try {
-                return encrypt(getCipherEncryptor(), attribute);
-            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException | BadPaddingException | NoSuchPaddingException
-                    | IllegalBlockSizeException e) {
+                return encrypt(CipherInitializer.getCipherForEncrypt(), attribute);
+            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException | BadPaddingException |
+                    NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
                 throw new RuntimeException(e);
             }
         }
         return entityAttributeToString(attribute);
     }
 
-    private static Cipher getCipherEncryptor() throws NoSuchAlgorithmException, InvalidAlgorithmParameterException,
-            NoSuchPaddingException, InvalidKeyException {
-        if (cipherEncryptor == null) {
-            final CipherInitializer cipherInitializer = new CipherInitializer();
-            cipherEncryptor = cipherInitializer.prepareAndInitCipher(Cipher.ENCRYPT_MODE, databaseEncryptionKey);
-        }
-        return cipherEncryptor;
-    }
-
-    private static Cipher getCipherDecryptor() throws NoSuchAlgorithmException, InvalidAlgorithmParameterException,
-            NoSuchPaddingException, InvalidKeyException {
-        if (cipherDecryptor == null) {
-            final CipherInitializer cipherInitializer = new CipherInitializer();
-            cipherDecryptor = cipherInitializer.prepareAndInitCipher(Cipher.DECRYPT_MODE, databaseEncryptionKey);
-        }
-        return cipherDecryptor;
-    }
-
     @Override
     public T convertToEntityAttribute(String dbData) {
-        if (databaseEncryptionKey != null && !databaseEncryptionKey.isEmpty() && dbData != null && !dbData.isEmpty()) {
+        if (encryptionKey != null && !encryptionKey.isEmpty() && dbData != null && !dbData.isEmpty()) {
             try {
-                return decrypt(getCipherDecryptor(), dbData);
-            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException | BadPaddingException | NoSuchPaddingException
-                    | IllegalBlockSizeException e) {
+                return decrypt(CipherInitializer.getCipherForDecrypt(), dbData);
+            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException |
+                    BadPaddingException | NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
                 throw new RuntimeException(e);
             }
         }

@@ -11,13 +11,6 @@ import java.util.Base64;
 public class ByteArrayCryptoConverter extends AbstractCryptoConverter<byte[]>
         implements AttributeConverter<byte[], String> {
 
-    public ByteArrayCryptoConverter() {
-        this(new CipherInitializer());
-    }
-
-    public ByteArrayCryptoConverter(CipherInitializer cipherInitializer) {
-        super(cipherInitializer);
-    }
 
     @Override
     protected boolean isNotNullOrEmpty(byte[] attribute) {

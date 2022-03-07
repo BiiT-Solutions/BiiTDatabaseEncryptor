@@ -42,9 +42,15 @@
         <testng.version>6.14.3</testng.version>
         <maven-scm-provider-gitexe.version>1.9.2</maven-scm-provider-gitexe.version>
         <maven-release-plugin.version>2.5.3</maven-release-plugin.version>
+        <cipher.version>[0, 1)</cipher.version>
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>com.biit</groupId>
+            <artifactId>cipher</artifactId>
+            <version>${cipher.version}</version>
+        </dependency>
         <!-- log -->
         <dependency>
             <groupId>org.slf4j</groupId>

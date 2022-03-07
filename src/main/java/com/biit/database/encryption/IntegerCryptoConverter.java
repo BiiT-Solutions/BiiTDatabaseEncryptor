@@ -8,14 +8,6 @@ import javax.persistence.Converter;
 @Converter(autoApply = true)
 public class IntegerCryptoConverter extends AbstractCryptoConverter<Integer> implements AttributeConverter<Integer, String> {
 
-    public IntegerCryptoConverter() {
-        this(new CipherInitializer());
-    }
-
-    public IntegerCryptoConverter(CipherInitializer cipherInitializer) {
-        super(cipherInitializer);
-    }
-
     @Override
     protected boolean isNotNullOrEmpty(Integer attribute) {
         return attribute != null;

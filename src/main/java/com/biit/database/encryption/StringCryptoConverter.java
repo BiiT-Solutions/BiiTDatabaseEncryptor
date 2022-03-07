@@ -6,26 +6,18 @@ import javax.persistence.Converter;
 @Converter(autoApply = true)
 public class StringCryptoConverter extends AbstractCryptoConverter<String> implements AttributeConverter<String, String> {
 
-	public StringCryptoConverter() {
-		this(new CipherInitializer());
-	}
+    @Override
+    protected boolean isNotNullOrEmpty(String attribute) {
+        return attribute != null && !attribute.isEmpty();
+    }
 
-	public StringCryptoConverter(CipherInitializer cipherInitializer) {
-		super(cipherInitializer);
-	}
+    @Override
+    protected String stringToEntityAttribute(String dbData) {
+        return dbData;
+    }
 
-	@Override
-	protected boolean isNotNullOrEmpty(String attribute) {
-		return attribute != null && !attribute.isEmpty();
-	}
-
-	@Override
-	protected String stringToEntityAttribute(String dbData) {
-		return dbData;
-	}
-
-	@Override
-	protected String entityAttributeToString(String attribute) {
-		return attribute;
-	}
+    @Override
+    protected String entityAttributeToString(String attribute) {
+        return attribute;
+    }
 }

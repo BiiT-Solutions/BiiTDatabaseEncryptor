@@ -8,14 +8,6 @@ import javax.persistence.Converter;
 @Converter(autoApply = true)
 public class FloatCryptoConverter extends AbstractCryptoConverter<Float> implements AttributeConverter<Float, String> {
 
-    public FloatCryptoConverter() {
-        this(new CipherInitializer());
-    }
-
-    public FloatCryptoConverter(CipherInitializer cipherInitializer) {
-        super(cipherInitializer);
-    }
-
     @Override
     protected boolean isNotNullOrEmpty(Float attribute) {
         return attribute != null;

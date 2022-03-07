@@ -10,14 +10,6 @@ import java.time.format.DateTimeParseException;
 @Converter(autoApply = true)
 public class LocalDateTimeAttributeConverter extends AbstractCryptoConverter<LocalDateTime> implements AttributeConverter<LocalDateTime, String> {
 
-    public LocalDateTimeAttributeConverter() {
-        this(new CipherInitializer());
-    }
-
-    public LocalDateTimeAttributeConverter(CipherInitializer cipherInitializer) {
-        super(cipherInitializer);
-    }
-
     @Override
     protected boolean isNotNullOrEmpty(LocalDateTime attribute) {
         return attribute != null;
