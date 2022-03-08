@@ -4,7 +4,6 @@ import com.biit.cipher.CipherInitializer;
 import com.biit.database.encryption.logger.EncryptorLogger;
 
 import javax.crypto.BadPaddingException;
-import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import javax.persistence.AttributeConverter;
@@ -24,7 +23,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
     public String convertToDatabaseColumn(T attribute) {
         if (encryptionKey != null && !encryptionKey.isEmpty() && isNotNullOrEmpty(attribute)) {
             try {
-                return encrypt(CipherInitializer.getCipherForEncrypt(), attribute);
+                return encrypt(attribute);
             } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException | BadPaddingException |
                     NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
                 throw new RuntimeException(e);
@@ -37,7 +36,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
     public T convertToEntityAttribute(String dbData) {
         if (encryptionKey != null && !encryptionKey.isEmpty() && dbData != null && !dbData.isEmpty()) {
             try {
-                return decrypt(CipherInitializer.getCipherForDecrypt(), dbData);
+                return decrypt(dbData);
             } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException |
                     BadPaddingException | NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
                 throw new RuntimeException(e);
@@ -52,21 +51,25 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
 
     protected abstract String entityAttributeToString(T attribute);
 
-    private byte[] callCipherDoFinal(Cipher cipher, byte[] bytes) throws IllegalBlockSizeException, BadPaddingException {
-        return cipher.doFinal(bytes);
+    private byte[] callCipherDoFinal(byte[] bytes) throws IllegalBlockSizeException, BadPaddingException,
+            InvalidKeySpecException, InvalidAlgorithmParameterException, NoSuchAlgorithmException,
+            InvalidKeyException, NoSuchPaddingException {
+        return CipherInitializer.getCipherForEncrypt().doFinal(bytes);
     }
 
-    private String encrypt(Cipher cipher, T attribute) throws IllegalBlockSizeException, BadPaddingException {
+    private String encrypt(T attribute) throws IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException,
+            InvalidAlgorithmParameterException, InvalidKeySpecException, InvalidKeyException, NoSuchPaddingException {
         final byte[] bytesToEncrypt = entityAttributeToString(attribute).getBytes(StandardCharsets.UTF_8);
-        final byte[] encryptedBytes = callCipherDoFinal(cipher, bytesToEncrypt);
+        final byte[] encryptedBytes = callCipherDoFinal(bytesToEncrypt);
         final String encodedValue = Base64.getEncoder().encodeToString(encryptedBytes);
         EncryptorLogger.debug(this.getClass().getName(), "Encrypted value for '{}' is '{}'.", attribute, encodedValue);
         return encodedValue;
     }
 
-    private T decrypt(Cipher cipher, String dbData) throws IllegalBlockSizeException, BadPaddingException {
+    private T decrypt(String dbData) throws IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException,
+            InvalidAlgorithmParameterException, InvalidKeySpecException, InvalidKeyException, NoSuchPaddingException {
         final byte[] encryptedBytes = Base64.getDecoder().decode(dbData.getBytes(StandardCharsets.UTF_8));
-        final byte[] decryptedBytes = callCipherDoFinal(cipher, encryptedBytes);
+        final byte[] decryptedBytes = callCipherDoFinal(encryptedBytes);
         final T entity = stringToEntityAttribute(new String(decryptedBytes, Charset.defaultCharset()));
         EncryptorLogger.debug(this.getClass().getName(), "Decrypted value for '{}' is '{}'.", dbData, entity);
         return entity;
