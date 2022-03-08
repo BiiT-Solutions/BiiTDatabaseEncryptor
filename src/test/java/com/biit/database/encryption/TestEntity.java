@@ -1,7 +1,7 @@
 package com.biit.database.encryption;
 
 import javax.persistence.*;
-import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,33 +11,39 @@ import java.util.Random;
 
 @Entity
 public class TestEntity {
+    private static final String STRING_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    private static final int STRING_LENGTH = 1000;
+    private static final int BYTES_LENGTH = 1000;
+    private static SecureRandom random = new SecureRandom();
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //    @Convert(converter = StringCryptoConverter.class)
+    @Convert(converter = StringCryptoConverter.class)
+    @Column(length = 4 * STRING_LENGTH)
     private String stringColumn;
 
-    //    @Convert(converter = IntegerCryptoConverter.class)
+    @Convert(converter = IntegerCryptoConverter.class)
     private Integer intColumn;
 
-    //    @Convert(converter = LongCryptoConverter.class)
+    @Convert(converter = LongCryptoConverter.class)
     private Long longColumn;
 
-    //    @Convert(converter = DoubleCryptoConverter.class)
+    @Convert(converter = DoubleCryptoConverter.class)
     private Double doubleColumn;
 
-    //    @Convert(converter = ByteArrayCryptoConverter.class)
+    @Convert(converter = ByteArrayCryptoConverter.class)
+    @Column(length = 4 * STRING_LENGTH)
     private byte[] bytesColumn;
 
-    //    @Convert(converter = LocalDateCryptoConverter.class)
+    @Convert(converter = LocalDateCryptoConverter.class)
     private LocalDate localDateColumn;
 
-    //    @Convert(converter = LocalDateTimeAttributeConverter.class)
+    @Convert(converter = LocalDateTimeAttributeConverter.class)
     private LocalDateTime localDateTimeColumn;
 
-    //    @Convert(converter = TimestampCryptoConverter.class)
+    @Convert(converter = TimestampCryptoConverter.class)
     private Timestamp timestampColumn;
 
     public TestEntity() {
@@ -55,7 +61,7 @@ public class TestEntity {
         setIntColumn(generateRandomInteger());
         setLongColumn(generateRandomLong());
         setDoubleColumn(generateRandomDouble());
-        setBytesColumn(generateRandomString().getBytes(StandardCharsets.UTF_8));
+        setBytesColumn(generateRandomBytes());
         setLocalDateColumn(LocalDate.now());
         setLocalDateTimeColumn(LocalDateTime.now());
         setTimestampColumn(new Timestamp(System.currentTimeMillis()));
@@ -126,16 +132,17 @@ public class TestEntity {
     }
 
     private String generateRandomString() {
-        int leftLimit = 48; // numeral '0'
-        int rightLimit = 122; // letter 'z'
-        int targetStringLength = 10;
-        Random random = new Random();
+        StringBuilder sb = new StringBuilder(STRING_LENGTH);
+        for (int i = 0; i < STRING_LENGTH; i++) {
+            sb.append(STRING_CHARACTERS.charAt(random.nextInt(STRING_CHARACTERS.length())));
+        }
+        return sb.toString();
+    }
 
-        return random.ints(leftLimit, rightLimit + 1)
-                .filter(i -> (i <= 57 || i >= 65) && (i <= 90 || i >= 97))
-                .limit(targetStringLength)
-                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
-                .toString();
+    private byte[] generateRandomBytes() {
+        byte[] b = new byte[BYTES_LENGTH];
+        random.nextBytes(b);
+        return b;
     }
 
     private long generateRandomLong() {
