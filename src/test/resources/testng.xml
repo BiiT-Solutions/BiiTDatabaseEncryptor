@@ -1,13 +1,13 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite thread-count="1" verbose="1" name="Encryption">
-    <test name="Encryption" enabled="true" preserve-order="true">
+    <test name="Encryption" enabled="true">
         <groups>
             <run>
-<!--                <include name=""/>-->
+                <include name="encryptedData"/>
             </run>
         </groups>
         <classes>
-<!--            <class name="com.biit.database.encryption.tests."/>-->
+            <class name="com.biit.database.encryption.tests.CheckEncryptedDataStorage"/>
         </classes>
     </test>
 </suite>
