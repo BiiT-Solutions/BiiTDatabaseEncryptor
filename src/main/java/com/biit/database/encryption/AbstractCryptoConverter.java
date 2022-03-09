@@ -51,16 +51,10 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
 
     protected abstract String entityAttributeToString(T attribute);
 
-    private byte[] callCipherDoFinal(byte[] bytes) throws IllegalBlockSizeException, BadPaddingException,
-            InvalidKeySpecException, InvalidAlgorithmParameterException, NoSuchAlgorithmException,
-            InvalidKeyException, NoSuchPaddingException {
-        return CipherInitializer.getCipherForEncrypt().doFinal(bytes);
-    }
-
     private String encrypt(T attribute) throws IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException,
             InvalidAlgorithmParameterException, InvalidKeySpecException, InvalidKeyException, NoSuchPaddingException {
         final byte[] bytesToEncrypt = entityAttributeToString(attribute).getBytes(StandardCharsets.UTF_8);
-        final byte[] encryptedBytes = callCipherDoFinal(bytesToEncrypt);
+        final byte[] encryptedBytes = CipherInitializer.getCipherForEncrypt().doFinal(bytesToEncrypt);
         final String encodedValue = Base64.getEncoder().encodeToString(encryptedBytes);
         EncryptorLogger.debug(this.getClass().getName(), "Encrypted value for '{}' is '{}'.", attribute, encodedValue);
         return encodedValue;
@@ -69,7 +63,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
     private T decrypt(String dbData) throws IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException,
             InvalidAlgorithmParameterException, InvalidKeySpecException, InvalidKeyException, NoSuchPaddingException {
         final byte[] encryptedBytes = Base64.getDecoder().decode(dbData.getBytes(StandardCharsets.UTF_8));
-        final byte[] decryptedBytes = callCipherDoFinal(encryptedBytes);
+        final byte[] decryptedBytes = CipherInitializer.getCipherForDecrypt().doFinal(encryptedBytes);
         final T entity = stringToEntityAttribute(new String(decryptedBytes, Charset.defaultCharset()));
         EncryptorLogger.debug(this.getClass().getName(), "Decrypted value for '{}' is '{}'.", dbData, entity);
         return entity;

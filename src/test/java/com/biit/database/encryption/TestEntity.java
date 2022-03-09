@@ -21,28 +21,34 @@ public class TestEntity {
     private Long id;
 
     @Convert(converter = StringCryptoConverter.class)
-    @Column(length = 4 * STRING_LENGTH)
+    @Column(length = 4 * STRING_LENGTH, nullable = false)
     private String stringColumn;
 
+    @Column(nullable = false)
     @Convert(converter = IntegerCryptoConverter.class)
     private Integer intColumn;
 
+    @Column(nullable = false)
     @Convert(converter = LongCryptoConverter.class)
     private Long longColumn;
 
+    @Column(nullable = false)
     @Convert(converter = DoubleCryptoConverter.class)
     private Double doubleColumn;
 
     @Convert(converter = ByteArrayCryptoConverter.class)
-    @Column(length = 4 * STRING_LENGTH)
+    @Column(length = 4 * STRING_LENGTH, nullable = false)
     private byte[] bytesColumn;
 
+    @Column(nullable = false)
     @Convert(converter = LocalDateCryptoConverter.class)
     private LocalDate localDateColumn;
 
+    @Column(nullable = false)
     @Convert(converter = LocalDateTimeAttributeConverter.class)
     private LocalDateTime localDateTimeColumn;
 
+    @Column(nullable = false)
     @Convert(converter = TimestampCryptoConverter.class)
     private Timestamp timestampColumn;
 
