@@ -4,7 +4,7 @@
 
     <groupId>com.biit</groupId>
     <artifactId>database-encryptor</artifactId>
-    <version>0.2.8-SNAPSHOT</version>
+    <version>0.2.9-SNAPSHOT</version>
     <name>Database Encryptor</name>
     <description>Basic Classes for encrypting data on database using Hibernate</description>
     <packaging>jar</packaging>
