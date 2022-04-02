@@ -9,6 +9,13 @@
     <description>Basic Classes for encrypting data on database using Hibernate</description>
     <packaging>jar</packaging>
 
+    <parent>
+        <groupId>com.biit</groupId>
+        <artifactId>versions</artifactId>
+        <version>[0.1,0.2)</version>
+        <relativePath /> <!-- lookup parent from repository -->
+    </parent>
+
     <distributionManagement>
         <repository>
             <id>central</id>
@@ -49,7 +56,6 @@
         <dependency>
             <groupId>com.biit</groupId>
             <artifactId>cipher</artifactId>
-            <version>${cipher.version}</version>
         </dependency>
         <!-- log -->
         <dependency>
@@ -72,23 +78,19 @@
         </dependency>
         <!-- Hibernate -->
         <dependency>
-            <groupId>org.hibernate.javax.persistence</groupId>
-            <artifactId>hibernate-jpa-2.1-api</artifactId>
-            <scope>provided</scope>
-            <version>${hibernate-jpa.version}</version>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-entitymanager</artifactId>
         </dependency>
         <!-- Spring annotations -->
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-context</artifactId>
-            <version>${spring.version}</version>
             <scope>provided</scope>
         </dependency>
         <!-- Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-            <version>${spring-boot.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -106,8 +108,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -130,7 +132,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>${checkstyle.version}</version>
+                <version>${maven-checkstyle.version}</version>
                 <configuration>
                     <configLocation>${main.basedir}/checkstyle.xml</configLocation>
                     <encoding>UTF-8</encoding>

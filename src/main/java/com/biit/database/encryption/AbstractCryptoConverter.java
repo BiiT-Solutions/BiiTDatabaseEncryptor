@@ -6,14 +6,9 @@ import com.biit.database.encryption.logger.EncryptorLogger;
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.NoSuchPaddingException;
 import javax.persistence.AttributeConverter;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
-import java.security.spec.InvalidKeySpecException;
 import java.util.Base64;
 
 import static com.biit.cipher.EncryptionConfiguration.encryptionKey;
@@ -25,8 +20,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
         if (encryptionKey != null && !encryptionKey.isEmpty() && isNotNullOrEmpty(attribute)) {
             try {
                 return encrypt(CipherInitializer.getCipherForEncrypt(), attribute);
-            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException | BadPaddingException |
-                    NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
+            } catch (BadPaddingException | IllegalBlockSizeException e) {
                 throw new RuntimeException(e);
             }
         }
@@ -38,8 +32,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
         if (encryptionKey != null && !encryptionKey.isEmpty() && dbData != null && !dbData.isEmpty()) {
             try {
                 return decrypt(CipherInitializer.getCipherForDecrypt(), dbData);
-            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException |
-                    BadPaddingException | NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
+            } catch (BadPaddingException | IllegalBlockSizeException e) {
                 throw new RuntimeException(e);
             }
         }
