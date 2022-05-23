@@ -5,10 +5,17 @@
 
     <groupId>com.biit</groupId>
     <artifactId>database-encryptor</artifactId>
-    <version>0.2.11-SNAPSHOT</version>
+    <version>0.2.12-SNAPSHOT</version>
     <name>Database Encryptor</name>
     <description>Basic Classes for encrypting data on database using Hibernate</description>
     <packaging>jar</packaging>
+
+    <parent>
+        <groupId>com.biit</groupId>
+        <artifactId>versions</artifactId>
+        <version>[0.1,0.2)</version>
+        <relativePath /> <!-- lookup parent from repository -->
+    </parent>
 
     <distributionManagement>
         <repository>
@@ -29,23 +36,6 @@
         <developerConnection>scm:git:git.biit-solutions.com:BiiT/DatabaseEncryptor.git</developerConnection>
         <tag>database-encryptor-0.1</tag>
     </scm>
-
-    <parent>
-        <groupId>com.biit</groupId>
-        <artifactId>versions</artifactId>
-        <version>[0.1,0.2)</version>
-        <relativePath/> <!-- lookup parent from repository -->
-    </parent>
-
-    <properties>
-        <checkstyle.version>2.17</checkstyle.version>
-        <spotbugs.version>4.1.3</spotbugs.version>
-        <main.basedir>${project.basedir}</main.basedir>
-        <hibernate-jpa.version>1.0.2.Final</hibernate-jpa.version>
-        <maven-surefire.version>2.17</maven-surefire.version>
-        <maven-scm-provider-gitexe.version>1.9.2</maven-scm-provider-gitexe.version>
-        <maven-release-plugin.version>2.5.3</maven-release-plugin.version>
-    </properties>
 
     <dependencies>
         <dependency>
@@ -70,10 +60,8 @@
         </dependency>
         <!-- Hibernate -->
         <dependency>
-            <groupId>org.hibernate.javax.persistence</groupId>
-            <artifactId>hibernate-jpa-2.1-api</artifactId>
-            <scope>provided</scope>
-            <version>${hibernate-jpa.version}</version>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-entitymanager</artifactId>
         </dependency>
         <!-- Spring annotations -->
         <dependency>
@@ -111,8 +99,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -135,7 +123,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>${checkstyle.version}</version>
+                <version>${maven-checkstyle.version}</version>
                 <configuration>
                     <configLocation>${main.basedir}/checkstyle.xml</configLocation>
                     <encoding>UTF-8</encoding>
@@ -147,29 +135,6 @@
                     <execution>
                         <id>validate</id>
                         <phase>validate</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>com.github.spotbugs</groupId>
-                <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>${spotbugs.version}</version>
-                <configuration>
-                    <!-- Enables analysis which takes more memory but finds more bugs.
-                        If you run out of memory, changes the value of the effort element to 'Low'. -->
-                    <effort>Max</effort>
-                    <!-- Build fail if problems are found -->
-                    <failOnError>true</failOnError>
-                    <!-- Reports all bugs (values are max, medium and max) -->
-                    <threshold>High</threshold>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>compile</id>
-                        <phase>compile</phase>
                         <goals>
                             <goal>check</goal>
                         </goals>
