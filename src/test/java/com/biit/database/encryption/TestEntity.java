@@ -45,12 +45,16 @@ public class TestEntity {
     private LocalDate localDateColumn;
 
     @Column(nullable = false)
-    @Convert(converter = LocalDateTimeAttributeConverter.class)
+    @Convert(converter = LocalDateTimeCryptoConverter.class)
     private LocalDateTime localDateTimeColumn;
 
     @Column(nullable = false)
     @Convert(converter = TimestampCryptoConverter.class)
     private Timestamp timestampColumn;
+
+    @Column(nullable = false)
+    @Convert(converter = BooleanCryptoConverter.class)
+    private Boolean booleanColumn;
 
     public TestEntity() {
 
@@ -71,6 +75,7 @@ public class TestEntity {
         setLocalDateColumn(LocalDate.now());
         setLocalDateTimeColumn(LocalDateTime.now());
         setTimestampColumn(new Timestamp(System.currentTimeMillis()));
+        setBooleanColumn(generateRandomBoolean());
     }
 
     public String getStringColumn() {
@@ -137,6 +142,14 @@ public class TestEntity {
         this.timestampColumn = timestampColumn;
     }
 
+    public Boolean getBooleanColumn() {
+        return booleanColumn;
+    }
+
+    public void setBooleanColumn(Boolean booleanColumn) {
+        this.booleanColumn = booleanColumn;
+    }
+
     private String generateRandomString() {
         StringBuilder sb = new StringBuilder(STRING_LENGTH);
         for (int i = 0; i < STRING_LENGTH; i++) {
@@ -163,6 +176,10 @@ public class TestEntity {
         return new Random().nextDouble();
     }
 
+    public Boolean generateRandomBoolean() {
+        return new Random().nextBoolean();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -175,12 +192,13 @@ public class TestEntity {
         return Objects.equals(stringColumn, that.stringColumn) && Objects.equals(intColumn, that.intColumn) &&
                 Objects.equals(longColumn, that.longColumn) && Objects.equals(doubleColumn, that.doubleColumn) &&
                 Arrays.equals(bytesColumn, that.bytesColumn) && Objects.equals(localDateColumn, that.localDateColumn) &&
-                Objects.equals(localDateTimeColumn, that.localDateTimeColumn) && Objects.equals(timestampColumn, that.timestampColumn);
+                Objects.equals(localDateTimeColumn, that.localDateTimeColumn) && Objects.equals(timestampColumn, that.timestampColumn) &&
+                Objects.equals(booleanColumn, that.booleanColumn);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn, localDateTimeColumn, timestampColumn);
+        int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn, localDateTimeColumn, timestampColumn, booleanColumn);
         result = 31 * result + Arrays.hashCode(bytesColumn);
         return result;
     }
