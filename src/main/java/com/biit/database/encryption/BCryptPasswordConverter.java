@@ -12,6 +12,9 @@ public class BCryptPasswordConverter implements AttributeConverter<String, Strin
 
     @Override
     public String convertToDatabaseColumn(String attribute) {
+        if (attribute == null) {
+            return null;
+        }
         return getEncoder().encode(attribute);
     }
 
