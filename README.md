@@ -23,3 +23,13 @@ And finally, remember to set the password in the `application.properties`:
 ```
 database.encryption.key=asd123
 ```
+
+Note that for using the BCryptPasswordConverter, the next dependency is needed:
+
+```
+<dependency>
+     <groupId>org.springframework.security</groupId>
+     <artifactId>spring-security-crypto</artifactId>
+     <scope>provided</scope>
+</dependency>
+```
