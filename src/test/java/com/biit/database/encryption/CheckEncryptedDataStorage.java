@@ -1,7 +1,5 @@
-package com.biit.database.encryption.tests;
+package com.biit.database.encryption;
 
-import com.biit.database.encryption.TestEntity;
-import com.biit.database.encryption.TestEntityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.testng.AbstractTransactionalTestNGSpringContextTests;
@@ -37,6 +35,17 @@ public class CheckEncryptedDataStorage extends AbstractTransactionalTestNGSpring
         Assert.assertEquals(testEntityRepository.count(), NUMBER_OF_ENTITIES);
         Assert.assertEquals(new HashSet<>(entities), originalEntities);
         Assert.assertEquals(new HashSet<>(testEntityRepository.findAll()), entities);
+    }
 
+    @Test
+    public void checkLocalDateTimeConverter(){
+        LocalDateTimeCryptoConverter localDateTimeCryptoConverter = new LocalDateTimeCryptoConverter();
+        Assert.assertNotNull(localDateTimeCryptoConverter.stringToEntityAttribute("2015-10-25 10:00:00"));
+    }
+
+    @Test
+    public void checkLocalDateTimeConverterWithOffset(){
+        LocalDateTimeCryptoConverter localDateTimeCryptoConverter = new LocalDateTimeCryptoConverter();
+        Assert.assertNotNull(localDateTimeCryptoConverter.stringToEntityAttribute("2015-10-25 10:00:00.000000+02"));
     }
 }

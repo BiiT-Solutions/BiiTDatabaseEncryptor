@@ -7,7 +7,7 @@
             </run>
         </groups>
         <classes>
-            <class name="com.biit.database.encryption.tests.CheckEncryptedDataStorage"/>
+            <class name="com.biit.database.encryption.CheckEncryptedDataStorage"/>
         </classes>
     </test>
 </suite>
