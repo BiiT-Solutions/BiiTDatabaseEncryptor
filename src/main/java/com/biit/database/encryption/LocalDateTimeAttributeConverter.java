@@ -35,7 +35,7 @@ public class LocalDateTimeAttributeConverter extends AbstractCryptoConverter<Loc
                     //Try with offset.
                     return OffsetDateTime.parse(dbData, formatterOffset).toLocalDateTime();
                 } catch (DateTimeParseException e) {
-                    EncryptorLogger.errorMessage(this.getClass().getName(), "Invalid datetime value '{}' in database.", dbData);
+                    EncryptorLogger.errorMessage(this.getClass().getName(), "Invalid LocalDateTime value '{}' in database.", dbData);
                     return null;
                 }
             }

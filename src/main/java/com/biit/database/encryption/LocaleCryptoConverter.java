@@ -17,7 +17,7 @@ public class LocaleCryptoConverter extends AbstractCryptoConverter<Locale> imple
         try {
             return (dbData == null || dbData.isEmpty()) ? null : Locale.forLanguageTag(dbData);
         } catch (NumberFormatException nfe) {
-            EncryptorLogger.errorMessage(this.getClass().getName(), "Invalid long value in database.");
+            EncryptorLogger.errorMessage(this.getClass().getName(), "Invalid Locale value '{}' in database.", dbData);
             return null;
         }
     }
