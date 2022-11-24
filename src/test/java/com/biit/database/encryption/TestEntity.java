@@ -5,6 +5,7 @@ import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
@@ -14,7 +15,7 @@ public class TestEntity {
     private static final String STRING_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final int STRING_LENGTH = 1000;
     private static final int BYTES_LENGTH = 1000;
-    private static SecureRandom random = new SecureRandom();
+    private static final SecureRandom random = new SecureRandom();
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -49,6 +50,10 @@ public class TestEntity {
     private LocalDateTime localDateTimeColumn;
 
     @Column(nullable = false)
+    @Convert(converter = LocalTimeCryptoConverter.class)
+    private LocalTime localTimeColumn;
+
+    @Column(nullable = false)
     @Convert(converter = TimestampCryptoConverter.class)
     private Timestamp timestampColumn;
 
@@ -74,6 +79,7 @@ public class TestEntity {
         setBytesColumn(generateRandomBytes());
         setLocalDateColumn(LocalDate.now());
         setLocalDateTimeColumn(LocalDateTime.now());
+        setLocalTimeColumn(LocalTime.now());
         setTimestampColumn(new Timestamp(System.currentTimeMillis()));
         setBooleanColumn(generateRandomBoolean());
     }
@@ -132,6 +138,14 @@ public class TestEntity {
 
     public void setLocalDateTimeColumn(LocalDateTime localDateTimeColumn) {
         this.localDateTimeColumn = localDateTimeColumn;
+    }
+
+    public LocalTime getLocalTimeColumn() {
+        return localTimeColumn;
+    }
+
+    public void setLocalTimeColumn(LocalTime localTimeColumn) {
+        this.localTimeColumn = localTimeColumn;
     }
 
     public Timestamp getTimestampColumn() {
