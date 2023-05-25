@@ -1,0 +1,106 @@
+package com.biit.database.encryption;
+
+import com.biit.database.encryption.logger.EncryptorLogger;
+
+import javax.crypto.Cipher;
+import java.nio.charset.StandardCharsets;
+import java.security.*;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.Arrays;
+import java.util.Base64;
+
+import static com.biit.database.encryption.KeyProperty.getDatabasePrivateKey;
+import static com.biit.database.encryption.KeyProperty.getDatabasePublicKey;
+
+
+/**
+ * RSA/ECB/OAEPWithSHA-1AndMGF1Padding implementation for encrypt and decrypt.
+ * Better on performance that GCM, but still too slow.
+ */
+public class ECBCipherEngine implements ICipherEngine {
+
+    private static final String CIPHER_INSTANCE_NAME = "RSA/ECB/OAEPWithSHA-1AndMGF1Padding";
+    private static final String SECRET_KEY_ALGORITHM = "RSA";
+    private PrivateKey privateKey;
+    private PublicKey publicKey;
+
+    @Override
+    public String encrypt(String input) throws InvalidEncryptionException {
+        return encrypt(input, getDatabasePublicKey());
+    }
+
+    @Override
+    public String encrypt(String input, String publickey) throws InvalidEncryptionException {
+        try {
+            final Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_NAME);
+            cipher.init(Cipher.ENCRYPT_MODE, loadPublicKey(publickey));
+            return Base64.getEncoder().encodeToString(cipher.doFinal(input.getBytes(StandardCharsets.UTF_8)));
+        } catch (InvalidEncryptionException | GeneralSecurityException e) {
+            throw new InvalidEncryptionException(e);
+        }
+    }
+
+    @Override
+    public String decrypt(String encrypted) throws InvalidEncryptionException {
+        return decrypt(encrypted, getDatabasePrivateKey());
+    }
+
+    @Override
+    public String decrypt(String encrypted, String privatekey) throws InvalidEncryptionException {
+        try {
+            final Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_NAME);
+            cipher.init(Cipher.DECRYPT_MODE, loadPrivateKey(privatekey));
+            return new String(cipher.doFinal(Base64.getDecoder().decode(encrypted)), StandardCharsets.UTF_8);
+        } catch (InvalidEncryptionException | GeneralSecurityException e) {
+            throw new InvalidEncryptionException(e);
+        }
+    }
+
+    // convert String publickey to Key object
+    public Key loadPublicKey(String stored)
+            throws GeneralSecurityException {
+        final byte[] data = Base64.getDecoder().decode(stored);
+        final X509EncodedKeySpec spec = new X509EncodedKeySpec(data);
+        final KeyFactory fact = KeyFactory.getInstance(SECRET_KEY_ALGORITHM);
+        return fact.generatePublic(spec);
+    }
+
+    // Convert String private key to privateKey object
+    public PrivateKey loadPrivateKey(String stored)
+            throws GeneralSecurityException {
+        final byte[] clear = Base64.getDecoder().decode(stored);
+        final PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(clear);
+        final KeyFactory fact = KeyFactory.getInstance(SECRET_KEY_ALGORITHM);
+        final PrivateKey priv = fact.generatePrivate(keySpec);
+        Arrays.fill(clear, (byte) 0);
+        return priv;
+    }
+
+    public void generateKeys() throws NoSuchAlgorithmException {
+        final KeyPairGenerator keyGen = KeyPairGenerator.getInstance(SECRET_KEY_ALGORITHM);
+        keyGen.initialize(4096);
+        final KeyPair pair = keyGen.generateKeyPair();
+        this.privateKey = pair.getPrivate();
+        this.publicKey = pair.getPublic();
+    }
+
+    public String getPrivateKey() {
+        if (privateKey == null) {
+            throw new InvalidEncryptionException("No private key loaded!");
+        }
+        final String encodedPrivateKey = Base64.getEncoder().encodeToString(privateKey.getEncoded());
+        EncryptorLogger.debug(this.getClass().getName(), "Private key: " + encodedPrivateKey);
+        return encodedPrivateKey;
+    }
+
+    public String getPublicKey() {
+        if (publicKey == null) {
+            throw new InvalidEncryptionException("No public key loaded!");
+        }
+
+        final String encodedPublicKey = Base64.getEncoder().encodeToString(publicKey.getEncoded());
+        EncryptorLogger.debug(this.getClass().getName(), "Public key: " + encodedPublicKey);
+        return encodedPublicKey;
+    }
+}

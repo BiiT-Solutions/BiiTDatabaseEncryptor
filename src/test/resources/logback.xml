@@ -40,7 +40,7 @@
         <appender-ref ref="DAILY"/>
         <appender-ref ref="CONSOLE"/>
     </logger>
-    <logger name="com.biit.database.encryption.logger.EncryptorLogger" additivity="false" level="ERROR">
+    <logger name="com.biit.database.encryption.logger.EncryptorLogger" additivity="false" level="DEBUG">
         <appender-ref ref="DAILY"/>
         <appender-ref ref="CONSOLE"/>
     </logger>

@@ -1,0 +1,44 @@
+package com.biit.database.encryption;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+@Component
+public class KeyProperty {
+
+    private static String databaseEncryptionKey;
+    private static String databasePublicKey;
+    private static String databasePrivateKey;
+
+    public KeyProperty(@Value("${database.encryption.key:#{null}}") String databaseEncryptionKey,
+                       @Value("${database.public.key:#{null}}") String databasePublicKey,
+                       @Value("${database.private.key:#{null}}") String databasePrivateKey) {
+        setDatabaseEncryptionKey(databaseEncryptionKey);
+        setDatabasePublicKey(databasePublicKey);
+        setDatabasePrivateKey(databasePrivateKey);
+    }
+
+    private static synchronized void setDatabaseEncryptionKey(String databaseEncryptionKey) {
+        KeyProperty.databaseEncryptionKey = databaseEncryptionKey;
+    }
+
+    private static synchronized void setDatabasePublicKey(String databasePublicKey) {
+        KeyProperty.databasePublicKey = databasePublicKey;
+    }
+
+    private static synchronized void setDatabasePrivateKey(String databasePrivateKey) {
+        KeyProperty.databasePrivateKey = databasePrivateKey;
+    }
+
+    public static String getDatabaseEncryptionKey() {
+        return databaseEncryptionKey;
+    }
+
+    public static String getDatabasePublicKey() {
+        return databasePublicKey;
+    }
+
+    public static String getDatabasePrivateKey() {
+        return databasePrivateKey;
+    }
+}

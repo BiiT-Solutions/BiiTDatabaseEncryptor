@@ -1,31 +1,29 @@
 package com.biit.database.encryption;
 
-import com.biit.cipher.CipherInitializer;
 import com.biit.database.encryption.logger.EncryptorLogger;
 
-import javax.crypto.BadPaddingException;
-import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.NoSuchPaddingException;
 import javax.persistence.AttributeConverter;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
-import java.security.spec.InvalidKeySpecException;
-import java.util.Base64;
 
-import static com.biit.cipher.EncryptionConfiguration.encryptionKey;
+import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
 
 public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T, String> {
 
+    private final ICipherEngine cipherEngine;
+
+    public AbstractCryptoConverter() {
+        this(AbstractCryptoConverter.generateEngine());
+    }
+
+    public AbstractCryptoConverter(ICipherEngine cipherEngine) {
+        this.cipherEngine = cipherEngine;
+    }
+
     @Override
     public String convertToDatabaseColumn(T attribute) {
-        if (encryptionKey != null && !encryptionKey.isEmpty() && isNotNullOrEmpty(attribute)) {
+        if (getDatabaseEncryptionKey() != null && !getDatabaseEncryptionKey().isEmpty() && isNotNullOrEmpty(attribute)) {
             try {
                 return encrypt(attribute);
-            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException | BadPaddingException |
-                    NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
+            } catch (InvalidEncryptionException e) {
                 throw new RuntimeException(e);
             }
         }
@@ -34,11 +32,10 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
 
     @Override
     public T convertToEntityAttribute(String dbData) {
-        if (encryptionKey != null && !encryptionKey.isEmpty() && dbData != null && !dbData.isEmpty()) {
+        if (getDatabaseEncryptionKey() != null && !getDatabaseEncryptionKey().isEmpty() && dbData != null && !dbData.isEmpty()) {
             try {
                 return decrypt(dbData);
-            } catch (NoSuchAlgorithmException | InvalidKeyException | InvalidAlgorithmParameterException |
-                    BadPaddingException | NoSuchPaddingException | IllegalBlockSizeException | InvalidKeySpecException e) {
+            } catch (InvalidEncryptionException e) {
                 throw new RuntimeException(e);
             }
         }
@@ -51,21 +48,18 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
 
     protected abstract String entityAttributeToString(T attribute);
 
-    private String encrypt(T attribute) throws IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException,
-            InvalidAlgorithmParameterException, InvalidKeySpecException, InvalidKeyException, NoSuchPaddingException {
-        final byte[] bytesToEncrypt = entityAttributeToString(attribute).getBytes(StandardCharsets.UTF_8);
-        final byte[] encryptedBytes = CipherInitializer.getCipherForEncrypt().doFinal(bytesToEncrypt);
-        final String encodedValue = Base64.getEncoder().encodeToString(encryptedBytes);
-        EncryptorLogger.debug(this.getClass().getName(), "Encrypted value for '{}' is '{}'.", attribute, encodedValue);
-        return encodedValue;
+    private String encrypt(T attribute) throws InvalidEncryptionException {
+        return cipherEngine.encrypt(entityAttributeToString(attribute));
     }
 
-    private T decrypt(String dbData) throws IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException,
-            InvalidAlgorithmParameterException, InvalidKeySpecException, InvalidKeyException, NoSuchPaddingException {
-        final byte[] encryptedBytes = Base64.getDecoder().decode(dbData.getBytes(StandardCharsets.UTF_8));
-        final byte[] decryptedBytes = CipherInitializer.getCipherForDecrypt().doFinal(encryptedBytes);
-        final T entity = stringToEntityAttribute(new String(decryptedBytes, Charset.defaultCharset()));
+    private T decrypt(String dbData) throws InvalidEncryptionException {
+        final T entity = stringToEntityAttribute(cipherEngine.decrypt(dbData));
         EncryptorLogger.debug(this.getClass().getName(), "Decrypted value for '{}' is '{}'.", dbData, entity);
         return entity;
     }
+
+    public static ICipherEngine generateEngine() {
+        return new CBCCipherEngine();
+    }
+
 }
