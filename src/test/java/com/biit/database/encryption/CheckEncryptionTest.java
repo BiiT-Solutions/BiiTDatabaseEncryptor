@@ -21,7 +21,7 @@ public class CheckEncryptionTest {
 
     @BeforeClass
     public void loadPassword() {
-        new KeyProperty(PASSWORD, PUBLIC_KEY, PRIVATE_KEY);
+        new KeyProperty(PASSWORD, null, PUBLIC_KEY, PRIVATE_KEY);
     }
 
     @Test

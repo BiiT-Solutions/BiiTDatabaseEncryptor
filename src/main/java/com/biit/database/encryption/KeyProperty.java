@@ -11,9 +11,13 @@ public class KeyProperty {
     private static String databasePrivateKey;
 
     public KeyProperty(@Value("${database.encryption.key:#{null}}") String databaseEncryptionKey,
+                       @Value("${encryption.key:#{null}}") String encryptionKey,
                        @Value("${database.public.key:#{null}}") String databasePublicKey,
                        @Value("${database.private.key:#{null}}") String databasePrivateKey) {
         setDatabaseEncryptionKey(databaseEncryptionKey);
+        if (encryptionKey != null) {
+            setDatabaseEncryptionKey(encryptionKey);
+        }
         setDatabasePublicKey(databasePublicKey);
         setDatabasePrivateKey(databasePrivateKey);
     }
