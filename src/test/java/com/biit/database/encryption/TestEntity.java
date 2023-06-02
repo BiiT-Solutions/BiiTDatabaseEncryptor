@@ -1,6 +1,14 @@
 package com.biit.database.encryption;
 
-import javax.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -11,6 +19,7 @@ import java.util.Objects;
 import java.util.Random;
 
 @Entity
+@Table(name = "test_entity")
 public class TestEntity {
     private static final String STRING_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final int STRING_LENGTH = 1000;
@@ -82,6 +91,10 @@ public class TestEntity {
         setLocalTimeColumn(LocalTime.now());
         setTimestampColumn(new Timestamp(System.currentTimeMillis()));
         setBooleanColumn(generateRandomBoolean());
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getStringColumn() {

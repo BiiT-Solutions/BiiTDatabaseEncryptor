@@ -1,7 +1,7 @@
 package com.biit.database.encryption;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
 @Converter(autoApply = true)
 public class StringCryptoConverter extends AbstractCryptoConverter<String> implements AttributeConverter<String, String> {

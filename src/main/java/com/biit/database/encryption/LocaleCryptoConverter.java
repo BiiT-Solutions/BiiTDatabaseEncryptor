@@ -1,8 +1,8 @@
 package com.biit.database.encryption;
 
 import com.biit.database.encryption.logger.EncryptorLogger;
+import jakarta.persistence.AttributeConverter;
 
-import javax.persistence.AttributeConverter;
 import java.util.Locale;
 
 public class LocaleCryptoConverter extends AbstractCryptoConverter<Locale> implements AttributeConverter<Locale, String> {

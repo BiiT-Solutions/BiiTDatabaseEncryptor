@@ -1,9 +1,8 @@
 package com.biit.database.encryption;
 
 import com.biit.database.encryption.logger.EncryptorLogger;
-
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
 @Converter(autoApply = true)
 public class FloatCryptoConverter extends AbstractCryptoConverter<Float> implements AttributeConverter<Float, String> {

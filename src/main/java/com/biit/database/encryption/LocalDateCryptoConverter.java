@@ -2,9 +2,9 @@ package com.biit.database.encryption;
 
 
 import com.biit.database.encryption.logger.EncryptorLogger;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
@@ -28,6 +28,6 @@ public class LocalDateCryptoConverter extends AbstractCryptoConverter<LocalDate>
 
     @Override
     protected String entityAttributeToString(LocalDate attribute) {
-        return attribute == null ? null : attribute.toString() + "";
+        return attribute == null ? null : attribute.toString();
     }
 }

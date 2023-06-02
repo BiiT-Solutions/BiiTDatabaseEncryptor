@@ -1,9 +1,9 @@
 package com.biit.database.encryption;
 
 import com.biit.database.encryption.logger.EncryptorLogger;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 
@@ -27,6 +27,6 @@ public class LocalTimeCryptoConverter extends AbstractCryptoConverter<LocalTime>
 
     @Override
     protected String entityAttributeToString(LocalTime attribute) {
-        return attribute == null ? null : attribute + "";
+        return attribute == null ? null : String.valueOf(attribute);
     }
 }

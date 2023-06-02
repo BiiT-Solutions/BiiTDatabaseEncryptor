@@ -22,27 +22,27 @@ public class KeyProperty {
         setDatabasePrivateKey(databasePrivateKey);
     }
 
-    private static synchronized void setDatabaseEncryptionKey(String databaseEncryptionKey) {
-        KeyProperty.databaseEncryptionKey = databaseEncryptionKey;
-    }
-
-    private static synchronized void setDatabasePublicKey(String databasePublicKey) {
-        KeyProperty.databasePublicKey = databasePublicKey;
-    }
-
-    private static synchronized void setDatabasePrivateKey(String databasePrivateKey) {
-        KeyProperty.databasePrivateKey = databasePrivateKey;
-    }
-
     public static String getDatabaseEncryptionKey() {
         return databaseEncryptionKey;
+    }
+
+    private static synchronized void setDatabaseEncryptionKey(String databaseEncryptionKey) {
+        KeyProperty.databaseEncryptionKey = databaseEncryptionKey;
     }
 
     public static String getDatabasePublicKey() {
         return databasePublicKey;
     }
 
+    private static synchronized void setDatabasePublicKey(String databasePublicKey) {
+        KeyProperty.databasePublicKey = databasePublicKey;
+    }
+
     public static String getDatabasePrivateKey() {
         return databasePrivateKey;
+    }
+
+    private static synchronized void setDatabasePrivateKey(String databasePrivateKey) {
+        KeyProperty.databasePrivateKey = databasePrivateKey;
     }
 }

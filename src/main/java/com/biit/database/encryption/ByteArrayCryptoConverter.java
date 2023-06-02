@@ -1,9 +1,9 @@
 package com.biit.database.encryption;
 
 import com.biit.database.encryption.logger.EncryptorLogger;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 

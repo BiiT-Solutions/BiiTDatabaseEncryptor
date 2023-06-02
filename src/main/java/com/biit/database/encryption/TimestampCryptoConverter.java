@@ -1,9 +1,9 @@
 package com.biit.database.encryption;
 
 import com.biit.database.encryption.logger.EncryptorLogger;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
 import java.sql.Timestamp;
 
 @Converter(autoApply = true)
@@ -26,6 +26,6 @@ public class TimestampCryptoConverter extends AbstractCryptoConverter<Timestamp>
 
     @Override
     protected String entityAttributeToString(Timestamp attribute) {
-        return attribute == null ? null : attribute.getTime() + "";
+        return attribute == null ? null : String.valueOf(attribute.getTime());
     }
 }
