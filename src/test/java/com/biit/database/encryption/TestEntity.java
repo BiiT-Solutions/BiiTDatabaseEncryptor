@@ -17,6 +17,7 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
+import java.util.UUID;
 
 @Entity
 @Table(name = "test_entity")
@@ -70,6 +71,10 @@ public class TestEntity {
     @Convert(converter = BooleanCryptoConverter.class)
     private Boolean booleanColumn;
 
+    @Column(nullable = false)
+    @Convert(converter = UUIDCryptoConverter.class)
+    private UUID uuidColumn;
+
     public TestEntity() {
 
     }
@@ -91,6 +96,7 @@ public class TestEntity {
         setLocalTimeColumn(LocalTime.now());
         setTimestampColumn(new Timestamp(System.currentTimeMillis()));
         setBooleanColumn(generateRandomBoolean());
+        setUuidColumn(UUID.randomUUID());
     }
 
     public Long getId() {
@@ -177,6 +183,14 @@ public class TestEntity {
         this.booleanColumn = booleanColumn;
     }
 
+    public UUID getUuidColumn() {
+        return uuidColumn;
+    }
+
+    public void setUuidColumn(UUID uuidColumn) {
+        this.uuidColumn = uuidColumn;
+    }
+
     private String generateRandomString() {
         StringBuilder sb = new StringBuilder(STRING_LENGTH);
         for (int i = 0; i < STRING_LENGTH; i++) {
@@ -216,16 +230,18 @@ public class TestEntity {
             return false;
         }
         TestEntity that = (TestEntity) o;
-        return Objects.equals(stringColumn, that.stringColumn) && Objects.equals(intColumn, that.intColumn) &&
-                Objects.equals(longColumn, that.longColumn) && Objects.equals(doubleColumn, that.doubleColumn) &&
-                Arrays.equals(bytesColumn, that.bytesColumn) && Objects.equals(localDateColumn, that.localDateColumn) &&
-                Objects.equals(localDateTimeColumn, that.localDateTimeColumn) && Objects.equals(timestampColumn, that.timestampColumn) &&
-                Objects.equals(booleanColumn, that.booleanColumn);
+        return Objects.equals(stringColumn, that.stringColumn) && Objects.equals(intColumn, that.intColumn)
+                && Objects.equals(longColumn, that.longColumn) && Objects.equals(doubleColumn, that.doubleColumn)
+                && Arrays.equals(bytesColumn, that.bytesColumn) && Objects.equals(localDateColumn, that.localDateColumn)
+                && Objects.equals(localDateTimeColumn, that.localDateTimeColumn) && Objects.equals(timestampColumn, that.timestampColumn)
+                && Objects.equals(uuidColumn, that.uuidColumn)
+                && Objects.equals(booleanColumn, that.booleanColumn);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn, localDateTimeColumn, timestampColumn, booleanColumn);
+        int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn, localDateTimeColumn,
+                timestampColumn, booleanColumn, uuidColumn);
         result = 31 * result + Arrays.hashCode(bytesColumn);
         return result;
     }
