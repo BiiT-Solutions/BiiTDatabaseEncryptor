@@ -15,6 +15,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
 import java.util.UUID;
@@ -75,6 +77,10 @@ public class TestEntity {
     @Convert(converter = UUIDCryptoConverter.class)
     private UUID uuidColumn;
 
+    @Column(nullable = false)
+    @Convert(converter = StringMapCryptoConverter.class)
+    private Map<String, String> stringMap;
+
     public TestEntity() {
 
     }
@@ -97,6 +103,7 @@ public class TestEntity {
         setTimestampColumn(new Timestamp(System.currentTimeMillis()));
         setBooleanColumn(generateRandomBoolean());
         setUuidColumn(UUID.randomUUID());
+        setStringMap(generateRandomStringMap());
     }
 
     public Long getId() {
@@ -192,8 +199,12 @@ public class TestEntity {
     }
 
     private String generateRandomString() {
-        StringBuilder sb = new StringBuilder(STRING_LENGTH);
-        for (int i = 0; i < STRING_LENGTH; i++) {
+        return generateRandomString(STRING_LENGTH);
+    }
+
+    private String generateRandomString(int length) {
+        StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
             sb.append(STRING_CHARACTERS.charAt(random.nextInt(STRING_CHARACTERS.length())));
         }
         return sb.toString();
@@ -221,6 +232,23 @@ public class TestEntity {
         return new Random().nextBoolean();
     }
 
+    private Map<String, String> generateRandomStringMap() {
+        final int numberOfElements = new Random().nextInt(1, 5);
+        final Map<String, String> stringMap = new HashMap<>();
+        for (int i = 0; i < numberOfElements; i++) {
+            stringMap.put(String.valueOf(i), generateRandomString(20));
+        }
+        return stringMap;
+    }
+
+    public Map<String, String> getStringMap() {
+        return stringMap;
+    }
+
+    public void setStringMap(Map<String, String> stringMap) {
+        this.stringMap = stringMap;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -235,13 +263,14 @@ public class TestEntity {
                 && Arrays.equals(bytesColumn, that.bytesColumn) && Objects.equals(localDateColumn, that.localDateColumn)
                 && Objects.equals(localDateTimeColumn, that.localDateTimeColumn) && Objects.equals(timestampColumn, that.timestampColumn)
                 && Objects.equals(uuidColumn, that.uuidColumn)
-                && Objects.equals(booleanColumn, that.booleanColumn);
+                && Objects.equals(booleanColumn, that.booleanColumn)
+                && Objects.equals(getStringMap(), that.getStringMap());
     }
 
     @Override
     public int hashCode() {
         int result = Objects.hash(stringColumn, intColumn, longColumn, doubleColumn, localDateColumn, localDateTimeColumn,
-                timestampColumn, booleanColumn, uuidColumn);
+                timestampColumn, booleanColumn, uuidColumn, getStringMap());
         result = 31 * result + Arrays.hashCode(bytesColumn);
         return result;
     }
