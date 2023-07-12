@@ -15,7 +15,7 @@ public class KeyProperty {
                        @Value("${database.public.key:#{null}}") String databasePublicKey,
                        @Value("${database.private.key:#{null}}") String databasePrivateKey) {
         setDatabaseEncryptionKey(databaseEncryptionKey);
-        if (encryptionKey != null) {
+        if (encryptionKey != null && databaseEncryptionKey == null) {
             setDatabaseEncryptionKey(encryptionKey);
         }
         setDatabasePublicKey(databasePublicKey);
