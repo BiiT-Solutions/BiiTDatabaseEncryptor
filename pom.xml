@@ -31,8 +31,8 @@
 
 
     <scm>
-        <connection>scm:git:git.biit-solutions.com:BiiT/DatabaseEncryptor.git</connection>
-        <developerConnection>scm:git:git.biit-solutions.com:BiiT/DatabaseEncryptor.git</developerConnection>
+        <connection>scm:git:git.biit-solutions.com:Java/DatabaseEncryptor.git</connection>
+        <developerConnection>scm:git:git.biit-solutions.com:Java/DatabaseEncryptor.git</developerConnection>
         <tag>database-encryptor</tag>
     </scm>
 
