@@ -39,7 +39,7 @@ public class ECBCipherEngine implements ICipherEngine {
     }
 
     @Override
-    public String encrypt(String input, String publickey) throws InvalidEncryptionException {
+    public synchronized String encrypt(String input, String publickey) throws InvalidEncryptionException {
         try {
             final Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_NAME);
             cipher.init(Cipher.ENCRYPT_MODE, loadPublicKey(publickey));
@@ -57,9 +57,11 @@ public class ECBCipherEngine implements ICipherEngine {
     @Override
     public String decrypt(String encrypted, String privatekey) throws InvalidEncryptionException {
         try {
-            final Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_NAME);
-            cipher.init(Cipher.DECRYPT_MODE, loadPrivateKey(privatekey));
-            return new String(cipher.doFinal(Base64.getDecoder().decode(encrypted)), StandardCharsets.UTF_8);
+            synchronized (this) {
+                final Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_NAME);
+                cipher.init(Cipher.DECRYPT_MODE, loadPrivateKey(privatekey));
+                return new String(cipher.doFinal(Base64.getDecoder().decode(encrypted)), StandardCharsets.UTF_8);
+            }
         } catch (InvalidEncryptionException | GeneralSecurityException e) {
             throw new InvalidEncryptionException(e);
         }
