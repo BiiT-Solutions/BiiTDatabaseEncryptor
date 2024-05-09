@@ -17,6 +17,8 @@ public class SHA512HashGenerator implements AttributeConverter<String, String> {
 
     private static final String ALGORITHM = "SHA-512";
     private static final int HEX_VALUE = 16;
+
+    //User later for defining the database column.
     public static final int ALGORITHM_LENGTH = 150;
     private static final int TO_32_BITS = 0xff;
     private static final int NINTH_BIT_TO_1 = 0x100;
