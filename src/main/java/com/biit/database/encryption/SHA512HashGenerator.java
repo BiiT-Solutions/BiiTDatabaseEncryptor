@@ -16,7 +16,6 @@ import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
 public class SHA512HashGenerator implements AttributeConverter<String, String> {
 
     private static final String ALGORITHM = "SHA-512";
-    public static final int ALGORITHM_LENGTH = 150;
     private static final int HEX_VALUE = 16;
     private static final int TO_32_BITS = 0xff;
     private static final int NINTH_BIT_TO_1 = 0x100;
@@ -38,7 +37,9 @@ public class SHA512HashGenerator implements AttributeConverter<String, String> {
         }
         try {
             final MessageDigest messageDigest = MessageDigest.getInstance(ALGORITHM);
-            messageDigest.update(getDatabaseEncryptionKey().getBytes(StandardCharsets.UTF_8));
+            if (getDatabaseEncryptionKey() != null) {
+                messageDigest.update(getDatabaseEncryptionKey().getBytes(StandardCharsets.UTF_8));
+            }
             final byte[] bytes = messageDigest.digest(attribute.getBytes(StandardCharsets.UTF_8));
             final StringBuilder sb = new StringBuilder();
             for (byte aByte : bytes) {
