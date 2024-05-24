@@ -2,7 +2,11 @@ package com.biit.database.encryption;
 
 import com.biit.database.encryption.logger.EncryptorLogger;
 
-import javax.crypto.*;
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
@@ -77,7 +81,8 @@ public class GCMCipherEngine implements ICipherEngine {
             EncryptorLogger.debug(this.getClass().getName(), "Encrypted value for '{}' is '{}'.", input, encodedValue);
             return encodedValue;
         } catch (BadPaddingException | IllegalBlockSizeException | InvalidAlgorithmParameterException
-                 | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeySpecException e) {
+                 | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException
+                 | InvalidKeySpecException e) {
             throw new InvalidEncryptionException(e);
         }
     }
@@ -109,7 +114,8 @@ public class GCMCipherEngine implements ICipherEngine {
             EncryptorLogger.debug(this.getClass().getName(), "Decrypted value for '{}' is '{}'.", encrypted, decrypted);
             return decrypted;
         } catch (BadPaddingException | IllegalBlockSizeException | InvalidAlgorithmParameterException
-                 | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeySpecException e) {
+                 | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException
+                 | InvalidKeySpecException e) {
             throw new InvalidEncryptionException(e);
         }
     }

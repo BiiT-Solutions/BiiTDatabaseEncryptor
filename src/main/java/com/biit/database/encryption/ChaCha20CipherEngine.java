@@ -28,7 +28,7 @@ public class ChaCha20CipherEngine {
 
     // 96-bit nonce (12 bytes)
     private static byte[] getNonce() {
-        String nonce = KeyProperty.getDatabaseNonce();
+        final String nonce = KeyProperty.getDatabaseNonce();
 
         if (nonce == null || nonce.getBytes(StandardCharsets.UTF_8).length < NONCE_LENGTH_IN_BYTES) {
             throw new InvalidEncryptionKeyException("Key must have a length of " + NONCE_LENGTH_IN_BYTES + " bytes.");
@@ -48,8 +48,8 @@ public class ChaCha20CipherEngine {
 
     public byte[] encrypt(byte[] pText, String key) {
         try {
-            Cipher cipher = Cipher.getInstance(ENCRYPT_ALGORITHM);
-            ChaCha20ParameterSpec param = new ChaCha20ParameterSpec(getNonce(), COUNTER);
+            final Cipher cipher = Cipher.getInstance(ENCRYPT_ALGORITHM);
+            final ChaCha20ParameterSpec param = new ChaCha20ParameterSpec(getNonce(), COUNTER);
             cipher.init(Cipher.ENCRYPT_MODE, getKey(key), param);
             return cipher.doFinal(pText);
         } catch (InvalidEncryptionException | GeneralSecurityException e) {
@@ -59,8 +59,8 @@ public class ChaCha20CipherEngine {
 
     public byte[] decrypt(byte[] cText, String key) {
         try {
-            Cipher cipher = Cipher.getInstance(ENCRYPT_ALGORITHM);
-            ChaCha20ParameterSpec param = new ChaCha20ParameterSpec(getNonce(), COUNTER);
+            final Cipher cipher = Cipher.getInstance(ENCRYPT_ALGORITHM);
+            final ChaCha20ParameterSpec param = new ChaCha20ParameterSpec(getNonce(), COUNTER);
             cipher.init(Cipher.DECRYPT_MODE, getKey(key), param);
             return cipher.doFinal(cText);
         } catch (InvalidEncryptionException | GeneralSecurityException e) {
