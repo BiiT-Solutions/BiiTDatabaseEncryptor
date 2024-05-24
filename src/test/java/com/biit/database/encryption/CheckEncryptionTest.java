@@ -5,7 +5,6 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 
 @SpringBootTest
@@ -86,9 +85,9 @@ public class CheckEncryptionTest {
 
     @Test
     public void encryptAndDecryptChaCha20() {
-        final byte[] testText = "The text I want to encrypt".getBytes(StandardCharsets.UTF_8);
-        final byte[] encryptedText = chacha20CipherEngine.encrypt(testText);
-        final byte[] decryptedText = chacha20CipherEngine.decrypt(encryptedText);
-        Assert.assertEquals("The text I want to encrypt", new String(decryptedText, StandardCharsets.UTF_8));
+        final String testText = "The text I want to encrypt";
+        final String encryptedText = chacha20CipherEngine.encrypt(testText);
+        final String decryptedText = chacha20CipherEngine.decrypt(encryptedText);
+        Assert.assertEquals(testText, decryptedText);
     }
 }
