@@ -32,7 +32,7 @@ public class KeyProperty {
             setEncryptionKey(encryptionSalt);
         }
         if (encryptionNonce != null && nonce == null) {
-            setEncryptionKey(encryptionNonce);
+            setNonce(encryptionNonce);
         }
     }
 
