@@ -20,7 +20,7 @@ import java.security.spec.InvalidKeySpecException;
 import java.security.spec.KeySpec;
 import java.util.Base64;
 
-import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
+import static com.biit.database.encryption.KeyProperty.getEncryptionKey;
 
 
 /**
@@ -46,7 +46,7 @@ public class GCMCipherEngine implements ICipherEngine {
 
     // AES secret key
     public static SecretKeySpec getAESKey(byte[] salt) throws NoSuchAlgorithmException, InvalidKeySpecException {
-        return getAESKey(getDatabaseEncryptionKey(), salt);
+        return getAESKey(getEncryptionKey(), salt);
     }
 
     public static SecretKeySpec getAESKey(String password, byte[] salt) throws NoSuchAlgorithmException, InvalidKeySpecException {
@@ -59,7 +59,7 @@ public class GCMCipherEngine implements ICipherEngine {
     // AES-GCM needs GCMParameterSpec
     @Override
     public String encrypt(String input) throws InvalidEncryptionException {
-        return encrypt(input, getDatabaseEncryptionKey());
+        return encrypt(input, getEncryptionKey());
     }
 
     @Override
@@ -89,7 +89,7 @@ public class GCMCipherEngine implements ICipherEngine {
 
     @Override
     public String decrypt(String encrypted) throws InvalidEncryptionException {
-        return decrypt(encrypted, getDatabaseEncryptionKey());
+        return decrypt(encrypted, getEncryptionKey());
     }
 
     @Override

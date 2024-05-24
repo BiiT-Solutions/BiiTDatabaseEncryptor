@@ -29,7 +29,7 @@ public class CheckEncryptionTest {
 
     @Test
     public void checkPassword() {
-        Assert.assertEquals(KeyProperty.getDatabaseEncryptionKey(), PASSWORD);
+        Assert.assertEquals(KeyProperty.getEncryptionKey(), PASSWORD);
     }
 
     @Test

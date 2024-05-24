@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
+import static com.biit.database.encryption.KeyProperty.getEncryptionKey;
 
 /**
  * AES/CBC/PKCS5Padding implementation for encrypting and decrypt.
@@ -37,7 +37,7 @@ public class CBCCipherEngine implements ICipherEngine {
 
     @Override
     public String encrypt(String input) throws InvalidEncryptionException {
-        return encrypt(input, getDatabaseEncryptionKey());
+        return encrypt(input, getEncryptionKey());
     }
 
     @Override
@@ -63,7 +63,7 @@ public class CBCCipherEngine implements ICipherEngine {
 
     @Override
     public String decrypt(String encrypted) throws InvalidEncryptionException {
-        return decrypt(encrypted, getDatabaseEncryptionKey());
+        return decrypt(encrypted, getEncryptionKey());
     }
 
     @Override

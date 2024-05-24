@@ -3,7 +3,7 @@ package com.biit.database.encryption;
 import com.biit.database.encryption.logger.EncryptorLogger;
 import jakarta.persistence.AttributeConverter;
 
-import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
+import static com.biit.database.encryption.KeyProperty.getEncryptionKey;
 
 public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T, String> {
 
@@ -23,7 +23,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
 
     @Override
     public String convertToDatabaseColumn(T attribute) {
-        if (getDatabaseEncryptionKey() != null && !getDatabaseEncryptionKey().isEmpty() && isNotNullOrEmpty(attribute)) {
+        if (getEncryptionKey() != null && !getEncryptionKey().isEmpty() && isNotNullOrEmpty(attribute)) {
             try {
                 return encrypt(attribute);
             } catch (InvalidEncryptionException e) {
@@ -35,7 +35,7 @@ public abstract class AbstractCryptoConverter<T> implements AttributeConverter<T
 
     @Override
     public T convertToEntityAttribute(String dbData) {
-        if (getDatabaseEncryptionKey() != null && !getDatabaseEncryptionKey().isEmpty() && dbData != null && !dbData.isEmpty()) {
+        if (getEncryptionKey() != null && !getEncryptionKey().isEmpty() && dbData != null && !dbData.isEmpty()) {
             try {
                 return decrypt(dbData);
             } catch (InvalidEncryptionException e) {

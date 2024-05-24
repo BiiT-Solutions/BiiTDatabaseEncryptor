@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
+import static com.biit.database.encryption.KeyProperty.getEncryptionKey;
 
 
 /**
@@ -40,8 +40,8 @@ public class SHA512HashGenerator implements AttributeConverter<String, String> {
         }
         try {
             final MessageDigest messageDigest = MessageDigest.getInstance(ALGORITHM);
-            if (getDatabaseEncryptionKey() != null) {
-                messageDigest.update(getDatabaseEncryptionKey().getBytes(StandardCharsets.UTF_8));
+            if (getEncryptionKey() != null) {
+                messageDigest.update(getEncryptionKey().getBytes(StandardCharsets.UTF_8));
             }
             final byte[] bytes = messageDigest.digest(attribute.getBytes(StandardCharsets.UTF_8));
             final StringBuilder sb = new StringBuilder();

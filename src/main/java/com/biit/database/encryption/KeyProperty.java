@@ -6,69 +6,73 @@ import org.springframework.stereotype.Component;
 @Component
 public class KeyProperty {
 
-    private static String databaseEncryptionKey;
-    private static String databasePublicKey;
-    private static String databasePrivateKey;
-    private static String databaseNonce;
-    private static String databaseSalt;
+    private static String encryptionKey;
+    private static String publicKey;
+    private static String privateKey;
+    private static String nonce;
+    private static String salt;
 
     public KeyProperty(@Value("${database.encryption.key:#{null}}") String databaseEncryptionKey,
-                       @Value("${database.encryption.salt:#{null}}") String databaseSalt,
-                       @Value("${database.public.key:#{null}}") String databasePublicKey,
-                       @Value("${database.private.key:#{null}}") String databasePrivateKey,
-                       @Value("${database.nonce:#{null}}") String databaseNonce,
+                       @Value("${database.encryption.salt:#{null}}") String salt,
+                       @Value("${database.public.key:#{null}}") String publicKey,
+                       @Value("${database.private.key:#{null}}") String privateKey,
+                       @Value("${database.nonce:#{null}}") String nonce,
                        @Value("${encryption.key:#{null}}") String encryptionKey,
-                       @Value("${encryption.salt:#{null}}") String encryptionSalt) {
-        setDatabaseEncryptionKey(databaseEncryptionKey);
+                       @Value("${encryption.salt:#{null}}") String encryptionSalt,
+                       @Value("${encryption.nonce:#{null}}") String encryptionNonce) {
+        setEncryptionKey(databaseEncryptionKey);
         if (encryptionKey != null && databaseEncryptionKey == null) {
-            setDatabaseEncryptionKey(encryptionKey);
+            setEncryptionKey(encryptionKey);
         }
-        setDatabasePublicKey(databasePublicKey);
-        setDatabasePrivateKey(databasePrivateKey);
-        setDatabaseNonce(databaseNonce);
-        setDatabaseSalt(databaseSalt);
-        if (encryptionSalt != null && databaseSalt == null) {
-            setDatabaseEncryptionKey(encryptionSalt);
+        setPublicKey(publicKey);
+        setPrivateKey(privateKey);
+        setNonce(nonce);
+        setSalt(salt);
+        if (encryptionSalt != null && salt == null) {
+            setEncryptionKey(encryptionSalt);
+        }
+        if (encryptionNonce != null && nonce == null) {
+            setEncryptionKey(encryptionNonce);
         }
     }
 
-    public static String getDatabaseEncryptionKey() {
-        return databaseEncryptionKey;
+    public static String getEncryptionKey() {
+        return encryptionKey;
     }
 
-    private static synchronized void setDatabaseEncryptionKey(String databaseEncryptionKey) {
-        KeyProperty.databaseEncryptionKey = databaseEncryptionKey;
+    private static synchronized void setEncryptionKey(String encryptionKey) {
+        KeyProperty.encryptionKey = encryptionKey;
     }
 
-    private static synchronized void setDatabaseNonce(String databaseNonce) {
-        KeyProperty.databaseNonce = databaseNonce;
+    private static synchronized void setNonce(String nonce) {
+        KeyProperty.nonce = nonce;
     }
 
-    private static synchronized void setDatabaseSalt(String databaseSalt) {
-        KeyProperty.databaseSalt = databaseSalt;
+    private static synchronized void setSalt(String salt) {
+        KeyProperty.salt = salt;
     }
 
-    public static String getDatabasePublicKey() {
-        return databasePublicKey;
+    public static String getPublicKey() {
+        return publicKey;
     }
 
-    private static synchronized void setDatabasePublicKey(String databasePublicKey) {
-        KeyProperty.databasePublicKey = databasePublicKey;
+    private static synchronized void setPublicKey(String publicKey) {
+        KeyProperty.publicKey = publicKey;
     }
 
-    public static String getDatabasePrivateKey() {
-        return databasePrivateKey;
+    public static String getPrivateKey() {
+        return privateKey;
     }
 
-    private static synchronized void setDatabasePrivateKey(String databasePrivateKey) {
-        KeyProperty.databasePrivateKey = databasePrivateKey;
+    private static synchronized void setPrivateKey(String privateKey) {
+        KeyProperty.privateKey = privateKey;
     }
 
-    public static String getDatabaseNonce() {
-        return databaseNonce;
+    public static String getNonce() {
+        return nonce;
     }
 
-    public static String getDatabaseSalt() {
-        return databaseSalt;
+    public static String getSalt() {
+        return salt;
     }
 }

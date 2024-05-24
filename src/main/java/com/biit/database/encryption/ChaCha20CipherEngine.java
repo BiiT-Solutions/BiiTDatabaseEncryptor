@@ -12,7 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.Base64;
 
-import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
+import static com.biit.database.encryption.KeyProperty.getEncryptionKey;
 
 public class ChaCha20CipherEngine implements ICipherEngine {
 
@@ -32,7 +32,7 @@ public class ChaCha20CipherEngine implements ICipherEngine {
 
     // 96-bit nonce (12 bytes)
     private static byte[] getNonce() {
-        final String nonce = KeyProperty.getDatabaseNonce();
+        final String nonce = KeyProperty.getNonce();
 
         if (nonce == null || nonce.getBytes(StandardCharsets.UTF_8).length < NONCE_LENGTH_IN_BYTES) {
             throw new InvalidEncryptionKeyException("Key must have a length of " + NONCE_LENGTH_IN_BYTES + " bytes.");
@@ -43,12 +43,12 @@ public class ChaCha20CipherEngine implements ICipherEngine {
 
     @Override
     public String encrypt(String pText) {
-        return encrypt(pText, getDatabaseEncryptionKey());
+        return encrypt(pText, getEncryptionKey());
     }
 
     @Override
     public String decrypt(String pText) {
-        return decrypt(pText, getDatabaseEncryptionKey());
+        return decrypt(pText, getEncryptionKey());
     }
 
     @Override

@@ -17,9 +17,6 @@ import java.security.spec.X509EncodedKeySpec;
 import java.util.Arrays;
 import java.util.Base64;
 
-import static com.biit.database.encryption.KeyProperty.getDatabasePrivateKey;
-import static com.biit.database.encryption.KeyProperty.getDatabasePublicKey;
-
 
 /**
  * RSA/ECB/OAEPWithSHA-1AndMGF1Padding implementation for encrypt and decrypt.
@@ -35,7 +32,7 @@ public class ECBCipherEngine implements ICipherEngine {
 
     @Override
     public String encrypt(String input) throws InvalidEncryptionException {
-        return encrypt(input, getDatabasePublicKey());
+        return encrypt(input, KeyProperty.getPublicKey());
     }
 
     @Override
@@ -51,7 +48,7 @@ public class ECBCipherEngine implements ICipherEngine {
 
     @Override
     public String decrypt(String encrypted) throws InvalidEncryptionException {
-        return decrypt(encrypted, getDatabasePrivateKey());
+        return decrypt(encrypted, KeyProperty.getPrivateKey());
     }
 
     @Override
