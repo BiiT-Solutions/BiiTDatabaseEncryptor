@@ -23,8 +23,11 @@ public class ChaCha20CipherEngine implements ICipherEngine {
     private Cipher cipher;
 
     private static SecretKey getKey(String key) throws NoSuchAlgorithmException {
-        if (key == null || key.getBytes(StandardCharsets.UTF_8).length < KEY_LENGTH_IN_BYTES) {
-            throw new InvalidEncryptionKeyException("Key must have a length of 32 bytes.");
+        if (key == null || key.isBlank()) {
+            throw new InvalidEncryptionKeyException("Key must have a length of " + KEY_LENGTH_IN_BYTES + " bytes.");
+        }
+        while (key.getBytes(StandardCharsets.UTF_8).length < KEY_LENGTH_IN_BYTES) {
+            key += key;
         }
         final byte[] bytes = Arrays.copyOfRange(key.getBytes(StandardCharsets.UTF_8), 0, KEY_LENGTH_IN_BYTES);
         return new SecretKeySpec(bytes, 0, bytes.length, CIPHER_INSTANCE_NAME);
@@ -32,10 +35,12 @@ public class ChaCha20CipherEngine implements ICipherEngine {
 
     // 96-bit nonce (12 bytes)
     private static byte[] getNonce() {
-        final String nonce = KeyProperty.getNonce();
-
-        if (nonce == null || nonce.getBytes(StandardCharsets.UTF_8).length < NONCE_LENGTH_IN_BYTES) {
-            throw new InvalidEncryptionKeyException("Key must have a length of " + NONCE_LENGTH_IN_BYTES + " bytes.");
+        String nonce = KeyProperty.getNonce();
+        if (nonce == null || nonce.isBlank()) {
+            throw new InvalidEncryptionKeyException("Nonce must have a length of " + NONCE_LENGTH_IN_BYTES + " bytes.");
+        }
+        while (nonce.getBytes(StandardCharsets.UTF_8).length < NONCE_LENGTH_IN_BYTES) {
+            nonce += nonce;
         }
 
         return Arrays.copyOfRange(nonce.getBytes(StandardCharsets.UTF_8), 0, NONCE_LENGTH_IN_BYTES);
