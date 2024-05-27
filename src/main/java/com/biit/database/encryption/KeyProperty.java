@@ -40,6 +40,11 @@ public class KeyProperty {
         return encryptionKey;
     }
 
+    @Deprecated
+    public static String getDatabaseEncryptionKey() {
+        return encryptionKey;
+    }
+
     private static synchronized void setEncryptionKey(String encryptionKey) {
         KeyProperty.encryptionKey = encryptionKey;
     }
