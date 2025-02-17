@@ -1,5 +1,6 @@
 package com.biit.database.encryption;
 
+import com.biit.database.encryption.logger.EncryptorLogger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -46,14 +47,17 @@ public class KeyProperty {
     }
 
     private static synchronized void setEncryptionKey(String encryptionKey) {
+        EncryptorLogger.debug(KeyProperty.class.getName(), "Using '{}' as key", encryptionKey);
         KeyProperty.encryptionKey = encryptionKey;
     }
 
     private static synchronized void setNonce(String nonce) {
+        EncryptorLogger.debug(KeyProperty.class.getName(), "Using '{}' as nonce", nonce);
         KeyProperty.nonce = nonce;
     }
 
     private static synchronized void setSalt(String salt) {
+        EncryptorLogger.debug(KeyProperty.class.getName(), "Using '{}' as salt", salt);
         KeyProperty.salt = salt;
     }
 
