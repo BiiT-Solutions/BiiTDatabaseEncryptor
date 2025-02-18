@@ -4,6 +4,10 @@ import com.biit.database.encryption.logger.EncryptorLogger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
 @Component
 public class KeyProperty {
 
@@ -12,6 +16,8 @@ public class KeyProperty {
     private static String privateKey;
     private static String nonce;
     private static String salt;
+
+    private static boolean read = false;
 
     public KeyProperty(@Value("${database.encryption.key:#{null}}") String databaseEncryptionKey,
                        @Value("${database.encryption.salt:#{null}}") String salt,
@@ -35,9 +41,30 @@ public class KeyProperty {
         if (encryptionNonce != null && nonce == null) {
             setNonce(encryptionNonce);
         }
+        read = true;
     }
 
     public static String getEncryptionKey() {
+        if (read) {
+            return encryptionKey;
+        }
+        final Properties properties = new Properties();
+        try (InputStream is = KeyProperty.class.getClassLoader().getResourceAsStream("application.properties")) {
+            properties.load(is);
+        } catch (IOException ignore) {
+
+        } finally {
+            read = true;
+        }
+        encryptionKey = properties.getProperty("database.encryption.key");
+        if (encryptionKey != null && !encryptionKey.isBlank()) {
+            return encryptionKey;
+        }
+        encryptionKey = properties.getProperty("encryption.key");
+        if (encryptionKey != null && !encryptionKey.isBlank()) {
+            return encryptionKey;
+        }
+        encryptionKey = "";
         return encryptionKey;
     }
 
