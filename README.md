@@ -1,4 +1,11 @@
-# HowTo use this library on a custom entity
+# What is this library
+
+This library is developed on Java and includes the minimum implementation to include cipher in your database.
+Multiple cipher algorithms are tested so you can use any of them.
+By default, it uses "AES/CBC/PKCS5Padding" encryption for performance reasons, but can be easily modified on the `AbstractCryptoConverter.generateEngine()`
+method.
+
+# How to use this library on a custom entity
 
 Add the dependency on the maven pom.xml
 
