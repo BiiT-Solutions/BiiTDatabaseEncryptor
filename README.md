@@ -11,7 +11,7 @@ Add the dependency on the maven pom.xml
 
 ```
         <dependency>
-            <groupId>com.biit</groupId>
+            <groupId>com.biit-solutions</groupId>
              <artifactId>database-encryptor</artifactId>
             <version>${database-encryptor.version}</version>
         </dependency>
