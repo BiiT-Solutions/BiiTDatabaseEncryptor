@@ -1,8 +1,33 @@
 package com.biit.database.encryption;
 
+/*-
+ * #%L
+ * Database Encryptor
+ * %%
+ * Copyright (C) 2021 - 2025 BiiT Sourcing Solutions S.L.
+ * %%
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * #L%
+ */
+
 import com.biit.database.encryption.logger.EncryptorLogger;
 
-import javax.crypto.*;
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
@@ -25,13 +50,13 @@ import static com.biit.database.encryption.KeyProperty.getDatabaseEncryptionKey;
  */
 public class GCMCipherEngine implements ICipherEngine {
 
+    public static final int GCM_IV_LENGTH = 12;
     private static final String CIPHER_INSTANCE_NAME = "AES/GCM/NoPadding";
     private static final String SECRET_KEY_ALGORITHM = "AES";
     private static final String SECRET_KEY_FACTORY_ALGORITHM = "PBKDF2WithHmacSHA256";
     private static final int TAG_LENGTH_BIT = 128;
-    public static final int GCM_IV_LENGTH = 12;
     private static final int SALT_LENGTH_BYTE = 16;
-    private static final SecureRandom random = new SecureRandom();
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private Cipher cipher;
 
     // AES-GCM needs GCMParameterSpec
@@ -58,8 +83,9 @@ public class GCMCipherEngine implements ICipherEngine {
             final String encodedValue = Base64.getEncoder().encodeToString(encryptedBytes);
             EncryptorLogger.debug(this.getClass().getName(), "Encrypted value for '{}' is '{}'.", input, encodedValue);
             return encodedValue;
-        } catch (BadPaddingException | IllegalBlockSizeException | InvalidAlgorithmParameterException |
-                 InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeySpecException e) {
+        } catch (BadPaddingException | IllegalBlockSizeException | InvalidAlgorithmParameterException
+                 | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException
+                 | InvalidKeySpecException e) {
             throw new InvalidEncryptionException(e);
         }
     }
@@ -90,8 +116,9 @@ public class GCMCipherEngine implements ICipherEngine {
             final String decrypted = new String(decryptedBytes, StandardCharsets.UTF_8);
             EncryptorLogger.debug(this.getClass().getName(), "Decrypted value for '{}' is '{}'.", encrypted, decrypted);
             return decrypted;
-        } catch (BadPaddingException | IllegalBlockSizeException | InvalidAlgorithmParameterException |
-                 InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeySpecException e) {
+        } catch (BadPaddingException | IllegalBlockSizeException | InvalidAlgorithmParameterException
+                 | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException
+                 | InvalidKeySpecException e) {
             throw new InvalidEncryptionException(e);
         }
     }
@@ -105,7 +132,7 @@ public class GCMCipherEngine implements ICipherEngine {
 
     public static byte[] getRandomNonce(int numBytes) {
         final byte[] nonce = new byte[numBytes];
-        random.nextBytes(nonce);
+        SECURE_RANDOM.nextBytes(nonce);
         return nonce;
     }
 

@@ -1,5 +1,26 @@
 package com.biit.database.encryption.logger;
 
+/*-
+ * #%L
+ * Database Encryptor
+ * %%
+ * Copyright (C) 2021 - 2025 BiiT Sourcing Solutions S.L.
+ * %%
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * #L%
+ */
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -8,7 +29,7 @@ import org.slf4j.LoggerFactory;
  */
 public class EncryptorLogger extends BasicLogger {
 
-    private static final Logger logger = LoggerFactory.getLogger(EncryptorLogger.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(EncryptorLogger.class);
 
     /**
      * Events that have business meaning (i.e. creating category, deleting form,
@@ -19,7 +40,7 @@ public class EncryptorLogger extends BasicLogger {
      * @param arguments       parameters to fill up the template
      */
     public static void info(String className, String messageTemplate, Object... arguments) {
-        info(logger, className, messageTemplate, arguments);
+        info(LOGGER, className, messageTemplate, arguments);
     }
 
     /**
@@ -31,7 +52,7 @@ public class EncryptorLogger extends BasicLogger {
      * @param arguments       parameters to fill up the template
      */
     public static void warning(String className, String messageTemplate, Object... arguments) {
-        warning(logger, className, messageTemplate, arguments);
+        warning(LOGGER, className, messageTemplate, arguments);
     }
 
     /**
@@ -43,7 +64,7 @@ public class EncryptorLogger extends BasicLogger {
      * @param arguments       parameters to fill up the template
      */
     public static void debug(String className, String messageTemplate, Object... arguments) {
-        debug(logger, className, messageTemplate, arguments);
+        debug(LOGGER, className, messageTemplate, arguments);
     }
 
     /**
@@ -54,11 +75,11 @@ public class EncryptorLogger extends BasicLogger {
      * @param arguments       parameters to fill up the template
      */
     public static void severe(String className, String messageTemplate, Object... arguments) {
-        severe(logger, className, messageTemplate, arguments);
+        severe(LOGGER, className, messageTemplate, arguments);
     }
 
     public static void errorMessage(Class<?> clazz, Throwable throwable) {
-        errorMessageNotification(logger, clazz.getName(), throwable);
+        errorMessageNotification(LOGGER, clazz.getName(), throwable);
     }
 
     /**
@@ -70,14 +91,14 @@ public class EncryptorLogger extends BasicLogger {
      * @param arguments       parameters to fill up the template
      */
     public static void errorMessage(String className, String messageTemplate, Object... arguments) {
-        errorMessageNotification(logger, className, messageTemplate, arguments);
+        errorMessageNotification(LOGGER, className, messageTemplate, arguments);
     }
 
     public static void errorMessage(Object object, Throwable throwable) {
-        errorMessageNotification(logger, object.getClass().getName(), throwable);
+        errorMessageNotification(LOGGER, object.getClass().getName(), throwable);
     }
 
     public static boolean isDebugEnabled() {
-        return logger.isDebugEnabled();
+        return LOGGER.isDebugEnabled();
     }
 }
